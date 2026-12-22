@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>BranchClick demo</title>
+<style>body{max-width:650px;margin:10vh auto;padding:24px;font:18px/1.6 system-ui;color:#24264a}button{background:#4232a5;border:0;padding:12px 18px;color:white;border-radius:9px;font:inherit;cursor:pointer}section{padding:22px;background:#f3f2fa;border-radius:14px;margin:20px 0}summary{cursor:pointer}a{color:#4232a5}</style>
+<h1>BranchClick test</h1>
+<p>Middle-click each control. This page should stay here while each new tab shows the result.</p>
+<a href="#arguments">Real link</a>
+<section><details class="verify"><summary>Chapter buttons</summary>
+<button class="chip"><span>Open chapter 3</span></button></details></section>
+<button class="detailLink">Open chapter 2</button>
+<button id="view">Show hidden view</button>
+<output id="result"></output>
+<form><button>Submit</button></form>
+<script>
+const result=document.querySelector('#result')
+function draw(){result.textContent=location.hash}
+document.querySelector('.chip').onclick=()=>location.hash='chapter-3'
+document.querySelector('.detailLink').onclick=()=>location.hash='chapter-2'
+document.querySelector('#view').onclick=()=>{result.textContent='Hidden view'}
+addEventListener('hashchange',draw)
+draw()
+</script></html>

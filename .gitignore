@@ -1,0 +1,7 @@
+node_modules/
+test-profile*/
+*.log
+*.mkv
+*.mp4
+.DS_Store
+Thumbs.db

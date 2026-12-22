@@ -1,0 +1,17 @@
+{
+  "name": "BranchClick",
+  "version": "0.1.0",
+  "description": "Middle-click navigation buttons in local HTML files to explore a new tab without losing your place.",
+  "manifest_version": 3,
+  "minimum_chrome_version": "116",
+  "permissions": ["storage", "contextMenus"],
+  "host_permissions": ["file:///*"],
+  "background": {"service_worker":"worker.js"},
+  "content_scripts": [{
+    "matches":["file:///*"],
+    "run_at":"document_start",
+    "js":["page.js"]
+  }],
+  "icons":{"16":"icon16.png","32":"icon32.png","48":"icon48.png","128":"icon128.png"},
+  "action":{"default_title":"BranchClick • Local HTML","default_popup":"popup.html"}
+}
